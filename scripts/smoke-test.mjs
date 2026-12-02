@@ -38,4 +38,36 @@ await call("project_exists", { name: "this-does-not-exist" });
 await call("list_issues", { repo: "wsaa-go" });
 await call("get_issue", { repo: "wsaa-go", number: 1 });
 
+// Write tools, exercised for real against the allow-listed wsaa-go.
+const created = await client.callTool({
+  name: "create_roadmap_issue",
+  arguments: {
+    repo: "wsaa-go",
+    title: "MCP smoke test: write tools",
+    summary: "A throwaway issue created by the roadmap-mcp smoke test script.",
+    requirements: ["None. This is a smoke test, not real work."],
+    acceptanceCriteria: ["Given this issue exists, when read, then it is closed by hand."],
+    release: "none",
+    humanApproval: "not required",
+    priority: "normal",
+  },
+});
+console.log("\n--- create_roadmap_issue ---");
+console.log(created.content[0].text);
+const { number } = JSON.parse(created.content[0].text);
+
+await call("set_priority", { repo: "wsaa-go", number, priority: "now" });
+await call("hold", { repo: "wsaa-go", number, reason: "Smoke test: checking the hold path." });
+await call("mark_ready", { repo: "wsaa-go", number }); // expected: refused, held
+await call("mark_ready", { repo: "wsaa-go", number, override: true }); // expected: succeeds
+await call("create_roadmap_issue", {
+  repo: "wsaa-node",
+  title: "Should be refused",
+  summary: "x",
+  requirements: ["x"],
+  acceptanceCriteria: ["x"],
+  release: "none",
+  humanApproval: "not required",
+}); // expected: refused, write-scope
+
 await client.close();
