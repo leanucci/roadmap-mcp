@@ -12,4 +12,4 @@ permissions:
 
 jobs:
   ci:
-    uses: leanucci/workflows/.github/workflows/ci-node.yml@v1
+    uses: leanucci/workflows/.github/workflows/ci-node.yml@v2
