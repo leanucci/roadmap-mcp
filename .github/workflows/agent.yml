@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   agent:
-    uses: leanucci/workflows/.github/workflows/agent.yml@v2
+    uses: leanucci/workflows/.github/workflows/agent.yml@main
     with:
       spec: ${{ inputs.spec }}
     secrets: inherit
