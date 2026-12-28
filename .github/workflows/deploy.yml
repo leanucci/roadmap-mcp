@@ -10,5 +10,5 @@ permissions:
 
 jobs:
   deploy:
-    uses: leanucci/workflows/.github/workflows/deploy-cloudflare-worker.yml@v1
+    uses: leanucci/workflows/.github/workflows/deploy-cloudflare-worker.yml@v2
     secrets: inherit
